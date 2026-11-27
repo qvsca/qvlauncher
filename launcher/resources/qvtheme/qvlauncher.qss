@@ -1,0 +1,871 @@
+/*
+ * QVLauncher design system, second generation.
+ * @tokens are substituted by QVTheme (dark / light); theme:<file> images resolve per variant.
+ *
+ * Type:    Archivo (text), "Archivo Expanded" 800 (display), "JetBrains Mono" (labels, metadata)
+ * Radius:  8 small controls, 10 inputs, 12-14 panels, pills for actions
+ * Lines:   hairlines (@line / @line2 / @line3) instead of shadows
+ * Glass:   @glass / @glass2 translucent fills for chips and pills over the cover
+ */
+
+/* ------------------------------------------------------------------ base */
+QMainWindow, QDialog, QWizard, QWizardPage {
+    background: @window;
+}
+QMainWindow::separator {
+    background: @line;
+    width: 1px;
+    height: 1px;
+}
+QToolTip {
+    background: @surface3;
+    color: @fg;
+    border: 1px solid @line2;
+    border-radius: 8px;
+    padding: 5px 9px;
+}
+QLabel:disabled, QCheckBox:disabled, QRadioButton:disabled {
+    color: @fg4;
+}
+
+/* --------------------------------------------------------------- buttons */
+/* secondary: ghost pill */
+QPushButton {
+    background: @wash;
+    color: @fg;
+    border: 1px solid @line2;
+    border-radius: 14px;
+    padding: 5px 14px;
+    min-height: 16px;
+}
+QPushButton:hover {
+    background: @wash2;
+    border-color: @line3;
+}
+QPushButton:pressed, QPushButton:checked {
+    background: @surface3;
+}
+QPushButton:disabled {
+    color: @fg4;
+    background: transparent;
+    border-color: @line;
+}
+QPushButton:focus {
+    border-color: @line3;
+}
+/* primary: solid pill, used for the default button of every dialog */
+QPushButton:default, QPushButton[qvPrimary="true"] {
+    background: @primary;
+    color: @primaryText;
+    border: 1px solid @primary;
+    font-weight: 600;
+}
+QPushButton:default:hover, QPushButton[qvPrimary="true"]:hover {
+    background: @primaryHover;
+    border-color: @primaryHover;
+}
+QPushButton:default:disabled, QPushButton[qvPrimary="true"]:disabled {
+    background: @surface3;
+    color: @fg4;
+    border-color: @surface3;
+}
+QPushButton::menu-indicator {
+    image: url(theme:down.svg);
+    subcontrol-position: right center;
+    subcontrol-origin: padding;
+    right: 2px;
+}
+
+QToolButton {
+    background: transparent;
+    color: @fg2;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    padding: 4px 6px;
+}
+QToolButton:hover {
+    background: @wash2;
+    color: @fg;
+}
+QToolButton:pressed, QToolButton:checked {
+    background: @surface3;
+    color: @fg;
+    border-color: @line2;
+}
+QToolButton:disabled {
+    color: @fg4;
+}
+QToolButton::menu-indicator {
+    image: none;
+}
+QToolButton::menu-button {
+    border: none;
+    width: 14px;
+}
+QToolButton::menu-arrow {
+    image: url(theme:down.svg);
+}
+/* pills: Qt only rounds corners when the radius is at most half the height, so heights are pinned */
+QToolButton[qvPrimary="true"] {
+    background: @primary;
+    color: @primaryText;
+    border: 1px solid @primary;
+    border-radius: 14px;
+    padding: 5px 16px;
+    min-height: 18px;
+    font-weight: 600;
+}
+QToolButton[qvPrimary="true"]:hover {
+    background: @primaryHover;
+}
+QToolButton[qvPrimary="true"]:disabled {
+    background: @surface3;
+    border-color: @surface3;
+    color: @fg4;
+}
+QToolButton[qvPrimary="true"][popupMode="1"] {
+    padding-right: 28px;
+}
+QToolButton[qvPrimary="true"]::menu-button {
+    border-left: 1px solid rgba(0, 0, 0, 14%);
+    width: 22px;
+    border-top-right-radius: 14px;
+    border-bottom-right-radius: 14px;
+}
+QToolButton[qvPrimary="true"]::menu-arrow {
+    image: url(theme:down-inverse.svg);
+    width: 9px;
+    height: 9px;
+}
+QToolButton[qvGhost="true"] {
+    background: @wash;
+    border: 1px solid @line2;
+    border-radius: 14px;
+    padding: 5px 13px;
+    min-height: 18px;
+    color: @fg;
+}
+QToolButton[qvGhost="true"]:hover {
+    background: @wash2;
+    border-color: @line3;
+}
+
+/* ---------------------------------------------------------------- inputs */
+QLineEdit, QAbstractSpinBox, QComboBox, QPlainTextEdit, QTextEdit, QKeySequenceEdit {
+    background: @surface;
+    color: @fg;
+    border: 1px solid @line2;
+    border-radius: 9px;
+    selection-background-color: @graphite;
+    selection-color: @fg;
+}
+QLineEdit, QAbstractSpinBox, QComboBox {
+    padding: 4px 9px;
+    min-height: 18px;
+}
+QLineEdit:hover, QAbstractSpinBox:hover, QComboBox:hover, QPlainTextEdit:hover, QTextEdit:hover {
+    border-color: @line3;
+}
+QLineEdit:focus, QAbstractSpinBox:focus, QComboBox:focus, QPlainTextEdit:focus, QTextEdit:focus {
+    border-color: @fg3;
+}
+QLineEdit:disabled, QAbstractSpinBox:disabled, QComboBox:disabled {
+    color: @fg4;
+    background: transparent;
+    border-color: @line;
+}
+QLineEdit[readOnly="true"] {
+    background: transparent;
+}
+QTextBrowser {
+    background: @surface;
+    border: 1px solid @line;
+    border-radius: 12px;
+}
+QComboBox {
+    padding-right: 26px;
+}
+QComboBox::drop-down {
+    subcontrol-origin: padding;
+    subcontrol-position: center right;
+    width: 24px;
+    border: none;
+}
+QComboBox::down-arrow {
+    image: url(theme:down.svg);
+    width: 10px;
+    height: 10px;
+}
+QComboBox QAbstractItemView {
+    background: @surface2;
+    border: 1px solid @line2;
+    border-radius: 10px;
+    padding: 4px;
+    outline: 0;
+}
+QAbstractSpinBox {
+    padding-right: 22px;
+}
+QAbstractSpinBox::up-button, QAbstractSpinBox::down-button {
+    subcontrol-origin: border;
+    width: 20px;
+    border: none;
+    background: transparent;
+}
+QAbstractSpinBox::up-button {
+    subcontrol-position: top right;
+}
+QAbstractSpinBox::down-button {
+    subcontrol-position: bottom right;
+}
+QAbstractSpinBox::up-arrow {
+    image: url(theme:up.svg);
+    width: 9px;
+    height: 9px;
+}
+QAbstractSpinBox::down-arrow {
+    image: url(theme:down.svg);
+    width: 9px;
+    height: 9px;
+}
+
+/* ------------------------------------------------ check boxes & radios */
+/* drawn and animated by QVStyle (switches, radio dots, list check marks); only spacing here */
+/* check box spacing is QVStyle's PM_CheckBoxLabelSpacing: a stylesheet box here would stop QVStyle laying switches out */
+QRadioButton {
+    spacing: 9px;
+}
+
+/* ----------------------------------------------------------------- menus */
+QMenuBar {
+    background: @deep;
+    border-bottom: 1px solid @line;
+}
+QMenuBar::item {
+    padding: 4px 10px;
+    background: transparent;
+    border-radius: 6px;
+}
+QMenuBar::item:selected {
+    background: @surface3;
+}
+QMenu {
+    background: @surface2;
+    border: 1px solid @line2;
+    border-radius: 12px;
+    padding: 5px;
+}
+QMenu::item {
+    padding: 5px 26px 5px 9px;
+    border-radius: 7px;
+    background: transparent;
+    color: @fg;
+}
+QMenu::item:selected {
+    background: @graphite;
+}
+QMenu::item:disabled {
+    color: @fg4;
+}
+QMenu::icon {
+    padding-left: 8px;
+}
+QMenu::separator {
+    height: 1px;
+    background: @line;
+    margin: 5px 8px;
+}
+QMenu::right-arrow {
+    image: url(theme:right.svg);
+}
+
+/* ------------------------------------------------------ tabs: segmented */
+QTabWidget::pane {
+    border: none;
+    border-top: 1px solid @line;
+    top: -1px;
+    background: transparent;
+    padding-top: 8px;
+}
+QTabBar::tab {
+    background: transparent;
+    color: @fg3;
+    padding: 6px 14px;
+    margin: 0 2px 8px 0;
+    border: 1px solid transparent;
+    border-radius: 14px;
+}
+QTabBar::tab:hover {
+    color: @fg;
+}
+QTabBar::tab:selected {
+    color: @fg;
+    background: @surface3;
+    border-color: @line2;
+}
+QTabBar::tab:disabled {
+    color: @fg4;
+}
+
+/* ------------------------------------------------------------ item views */
+QAbstractItemView {
+    background: @surface;
+    alternate-background-color: @surface2;
+    border: 1px solid @line;
+    border-radius: 12px;
+    outline: 0;
+    selection-background-color: @graphite;
+    selection-color: @fg;
+}
+QAbstractItemView::item:hover {
+    background: @wash2;
+}
+QAbstractItemView::item:selected {
+    background: @graphite;
+    color: @fg;
+}
+QHeaderView {
+    background: transparent;
+    border: none;
+}
+QHeaderView::section {
+    background: @surface;
+    color: @fg3;
+    border: none;
+    border-bottom: 1px solid @line;
+    padding: 6px 10px;
+    font-family: "JetBrains Mono";
+    font-size: 8pt;
+}
+QHeaderView::down-arrow {
+    image: url(theme:down.svg);
+    width: 9px;
+    subcontrol-position: center right;
+    right: 6px;
+}
+QHeaderView::up-arrow {
+    image: url(theme:up.svg);
+    width: 9px;
+    subcontrol-position: center right;
+    right: 6px;
+}
+QTableCornerButton::section {
+    background: @surface;
+    border: none;
+}
+
+/* ------------------------------------------- group boxes: hairline rows */
+QGroupBox {
+    border: none;
+    border-top: 1px solid @line;
+    margin-top: 22px;
+    padding: 14px 2px 4px 2px;
+}
+QGroupBox::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top left;
+    left: 0;
+    padding: 0 0 6px 0;
+    color: @fg3;
+    font-family: "JetBrains Mono";
+    font-size: 8pt;
+}
+QSplitter::handle {
+    background: @line;
+}
+QSplitter::handle:horizontal {
+    width: 1px;
+}
+QSplitter::handle:vertical {
+    height: 1px;
+}
+
+/* -------------------------------------------------- progress & sliders */
+QProgressBar {
+    background: @surface3;
+    border: none;
+    border-radius: 3px;
+    max-height: 6px;
+    text-align: center;
+    color: transparent;
+}
+QProgressBar::chunk {
+    background: @primary;
+    border-radius: 3px;
+}
+QSlider::groove:horizontal {
+    height: 4px;
+    background: @surface3;
+    border-radius: 2px;
+}
+QSlider::sub-page:horizontal {
+    background: @primary;
+    border-radius: 2px;
+}
+QSlider::handle:horizontal {
+    background: @primary;
+    width: 14px;
+    margin: -5px 0;
+    border-radius: 7px;
+}
+
+/* ------------------------------------------------- scrollbars: hairline */
+QScrollBar:vertical {
+    background: transparent;
+    width: 10px;
+    margin: 3px 2px;
+}
+QScrollBar:horizontal {
+    background: transparent;
+    height: 10px;
+    margin: 2px 3px;
+}
+QScrollBar::handle {
+    background: @graphite;
+    border-radius: 3px;
+}
+QScrollBar::handle:hover {
+    background: @fg4;
+}
+QScrollBar::handle:vertical {
+    min-height: 32px;
+}
+QScrollBar::handle:horizontal {
+    min-width: 32px;
+}
+QScrollBar::add-line, QScrollBar::sub-line {
+    width: 0;
+    height: 0;
+}
+QScrollBar::add-page, QScrollBar::sub-page {
+    background: transparent;
+}
+
+/* -------------------------------------------------- toolbars, status bar */
+QToolBar {
+    background: @window;
+    border: none;
+    spacing: 4px;
+    padding: 6px;
+}
+QToolBar::handle {
+    image: none;
+    width: 0;
+    height: 0;
+}
+QToolBar::separator {
+    background: @line;
+    width: 1px;
+    height: 1px;
+    margin: 6px;
+}
+QStatusBar {
+    background: @deep;
+    border-top: 1px solid @line;
+    color: @fg3;
+}
+QStatusBar QLabel {
+    color: @fg3;
+    padding: 0 6px;
+}
+QStatusBar::item {
+    border: none;
+}
+
+/* =============================================================== main window */
+/* window outline (custom title bar windows only; see MainWindow::buildShell) */
+QWidget#qvFrame {
+    background: @deep;
+    border: 1px solid @line2;
+}
+
+/* rail: a darker strip; each group of icons stands on a rounded surface */
+QWidget#qvSidebar {
+    background: @deep;
+}
+QWidget#qvRailGroup {
+    background: @glass;
+    border-radius: 24px;
+}
+
+/* the column right of the rail: the page darkens towards the bottom */
+QWidget#qvMain {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1, stop: 0 @windowTop, stop: 1 @window);
+}
+QWidget#qvTitleBar {
+    background: transparent;
+}
+
+/* top bar (heights are pinned in code so the pills stay round) */
+QWidget#qvStatChip {
+    background: @glass;
+    border-radius: 23px;
+}
+QLabel#qvStatLabel {
+    color: @fg2;
+    font-size: 7.5pt;
+}
+QLabel#qvStatValue {
+    color: @fg;
+    font-weight: 700;
+    font-size: 9pt;
+}
+QLineEdit#qvSearch {
+    background: @glass;
+    border: 1px solid transparent;
+    border-radius: 20px;
+    padding: 0 12px 0 6px;
+    min-height: 38px; /* pinned here: the stylesheet's minimum would override a fixed height set in code */
+    max-height: 38px;
+}
+QLineEdit#qvSearch:hover {
+    background: @glass2;
+}
+QLineEdit#qvSearch:focus {
+    background: @glass2;
+    border-color: @line3;
+}
+QFrame#qvTask {
+    background: transparent;
+    border: none;
+}
+QLabel#qvTaskTitle {
+    color: @fg;
+    font-weight: 700;
+    font-size: 8pt;
+}
+QLabel#qvTaskMeta {
+    color: @fg3;
+    font-size: 7.5pt;
+}
+QToolButton#qvUserChip {
+    background: transparent;
+    border: none;
+    border-radius: 24px;
+    padding: 0;
+}
+QToolButton#qvUserChip:hover {
+    background: @glass;
+}
+QLabel#qvUserName {
+    color: @fg;
+    font-weight: 700;
+    font-size: 9.5pt;
+}
+QLabel#qvUserMeta {
+    color: @fg3;
+    font-size: 7.5pt;
+}
+
+/* home: back link, poster title, a short justified paragraph, two pills */
+QLabel#qvHeroTitle {
+    color: @fg;
+    font-family: "Archivo Expanded";
+    font-weight: 800;
+    font-size: 36pt;
+}
+QLabel#qvHeroBody {
+    color: @fg2;
+    font-size: 8pt;
+}
+QWidget#qvHome QToolButton[qvPrimary="true"], QWidget#qvHome QToolButton[qvGhost="true"] {
+    border-radius: 16px;
+    padding: 6px 18px 6px 8px;
+    min-height: 20px;
+    font-family: "Archivo Expanded";
+    font-weight: 700;
+    font-size: 7.5pt;
+}
+QWidget#qvHome QToolButton[qvGhost="true"] {
+    background: @glass2;
+    border-color: transparent;
+    padding-left: 12px;
+}
+QWidget#qvHome QToolButton[qvGhost="true"]:hover {
+    background: @wash2;
+    border-color: @line2;
+}
+QToolButton#qvBackButton {
+    background: @glass;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    color: @fg;
+    padding: 2px 12px 2px 7px;
+    min-height: 18px;
+    font-family: "Archivo Expanded";
+    font-weight: 700;
+    font-size: 7pt;
+}
+QToolButton#qvBackButton:hover {
+    background: @glass2;
+}
+
+/* bottom bar pills */
+QToolButton[qvPill="true"] {
+    background: @glass;
+    border: 1px solid transparent;
+    border-radius: 16px;
+    padding: 6px 16px;
+    min-height: 20px;
+    color: @fg2;
+    font-family: "Archivo Expanded";
+    font-weight: 700;
+    font-size: 7.5pt;
+}
+QToolButton[qvPill="true"]:hover {
+    background: @glass2;
+    color: @fg;
+}
+
+/* pages are transparent: the column's surface, light and cover show through */
+QStackedWidget#qvPages, QWidget#qvHome, QWidget#qvLibrary, QWidget#qvProfile, QWidget#qvSettingsPage, QWidget#qvEditorPage,
+QWidget#qvEditorPage QMainWindow {
+    background: transparent;
+}
+QLabel#qvPageTitle {
+    font-family: "Archivo Expanded";
+    font-weight: 800;
+    font-size: 17pt;
+    color: @fg;
+}
+QLabel#qvPageMeta {
+    font-size: 7.5pt;
+    color: @fg3;
+}
+
+/* the library paints its own cards: keep the view frameless */
+InstanceView {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+}
+
+/* profile: flat cards with small uppercase titles */
+QFrame#qvCard {
+    background: @glass;
+    border: none;
+    border-radius: 10px;
+}
+QLabel#qvCardTitle {
+    color: @fg;
+    font-family: "Archivo Expanded";
+    font-weight: 700;
+    font-size: 7.5pt;
+}
+QLabel#qvCardSub {
+    color: @fg4;
+    font-size: 7.5pt;
+}
+QLabel#qvCardKey {
+    color: @fg2;
+    font-size: 8pt;
+}
+QLabel#qvCardValue {
+    color: @fg;
+    font-weight: 600;
+    font-size: 8pt;
+}
+QLabel#qvCardBig {
+    color: @fg;
+    font-weight: 700;
+    font-size: 13pt;
+}
+QToolButton#qvSubNav {
+    background: transparent;
+    border: none;
+    padding: 3px 0;
+    color: @fg2;
+    font-size: 8pt;
+}
+QToolButton#qvSubNav:hover, QToolButton#qvSubNav[qvActive="true"] {
+    background: transparent;
+    color: @fg;
+}
+QToolButton#qvSubNav[qvActive="true"] {
+    font-weight: 700;
+}
+QFrame#qvCard QComboBox {
+    background: @surface3;
+    border-color: transparent;
+    border-radius: 5px;
+}
+QPushButton[qvSquare="true"] {
+    border-radius: 5px;
+    padding: 5px 16px;
+}
+QPushButton[qvOutline="true"] {
+    background: transparent;
+    border: 1px solid @line2;
+    border-radius: 5px;
+    color: @fg2;
+    padding: 5px 12px;
+}
+QPushButton[qvOutline="true"]:hover {
+    border-color: @line3;
+    color: @fg;
+}
+
+/* sign in: the form on a raised panel, the picture beside it */
+QWidget#qvSignIn {
+    background: @window;
+}
+QWidget#qvSignInPanel {
+    background: @surface;
+}
+QLabel#qvWordmark {
+    color: @fg;
+    font-family: "Archivo Expanded";
+    font-weight: 800;
+    font-size: 24pt;
+    letter-spacing: 3px;
+}
+QLabel#qvSignInText, QLabel#qvSignInLink {
+    color: @fg3;
+    font-size: 8pt;
+}
+QPushButton#qvSignInButton {
+    min-height: 26px;
+    font-weight: 700;
+}
+
+/* quick instance settings */
+QLabel#qvDialogTitle {
+    color: @fg;
+    font-weight: 600;
+    font-size: 10.5pt;
+}
+QLabel#qvDialogLabel {
+    color: @fg2;
+    font-size: 8pt;
+}
+QLabel#qvDialogValue {
+    color: @fg3;
+    font-size: 7.5pt;
+}
+QPushButton[qvText="true"] {
+    background: transparent;
+    border: none;
+    padding: 6px 10px;
+    color: @fg2;
+    font-family: "Archivo Expanded";
+    font-weight: 700;
+    font-size: 7.5pt;
+}
+QPushButton[qvText="true"]:hover {
+    color: @fg;
+    background: transparent;
+}
+QPushButton[qvText="true"][qvAccent="true"] {
+    color: @fg;
+}
+
+/* settings: one card; title, divider and description over a hairline; centred sections on the left */
+QFrame#qvSettingsCard {
+    background: rgba(255, 255, 255, 6);
+    border: 1px solid @line2;
+    border-radius: 14px;
+}
+QLabel#qvSettingsTitle {
+    color: @fg;
+    font-family: "Archivo Expanded";
+    font-weight: 800;
+    font-size: 24pt;
+}
+QFrame#qvDivider, QFrame#qvHairline {
+    background: @line2;
+    border: none;
+}
+QLabel#qvSettingsAbout {
+    color: @fg2;
+    font-size: 9pt;
+}
+QWidget#qvSettingsNav {
+    background: transparent;
+    border-right: 1px solid @line2;
+}
+QWidget#qvSettingsNav QListView#qvPageList {
+    border: none;
+    background: transparent;
+}
+QWidget#qvSettingsNav QLabel#qvSettingsFooter {
+    color: @fg3;
+    font-size: 7.5pt;
+}
+/* the page: transparent scroll areas, quiet fields, bold rows with switches on the right */
+QFrame#qvSettingsCard QScrollArea, QFrame#qvSettingsCard QScrollArea > QWidget > QWidget {
+    background: transparent;
+    border: none;
+}
+QFrame#qvSettingsCard QLineEdit, QFrame#qvSettingsCard QAbstractSpinBox, QFrame#qvSettingsCard QSpinBox,
+QFrame#qvSettingsCard QDoubleSpinBox, QFrame#qvSettingsCard QComboBox {
+    background: rgba(255, 255, 255, 14);
+    border: 1px solid transparent;
+    border-radius: 7px;
+    padding: 5px 10px;
+    min-height: 20px;
+}
+QFrame#qvSettingsCard QComboBox, QFrame#qvSettingsCard QAbstractSpinBox {
+    padding-right: 26px;
+}
+QFrame#qvSettingsCard QLineEdit:focus, QFrame#qvSettingsCard QAbstractSpinBox:focus, QFrame#qvSettingsCard QComboBox:focus {
+    border-color: @line3;
+}
+QFrame#qvSettingsCard QLineEdit:disabled, QFrame#qvSettingsCard QAbstractSpinBox:disabled, QFrame#qvSettingsCard QComboBox:disabled {
+    background: @wash;
+    color: @fg4;
+}
+/* no padding here: a box model would make the stylesheet place the indicator itself, not QVStyle */
+QFrame#qvSettingsCard QCheckBox {
+    color: @fg;
+    font-weight: 600;
+    font-size: 9.5pt;
+}
+QFrame#qvSettingsCard QGroupBox {
+    border: none;
+    margin-top: 30px;
+    padding: 12px 0 4px 0;
+}
+QFrame#qvSettingsCard QGroupBox::title {
+    color: @fg;
+    font-family: "Archivo Expanded";
+    font-weight: 700;
+    font-size: 9.5pt;
+    padding: 0 0 4px 0;
+}
+QFrame#qvSettingsCard PageContainer QLabel {
+    color: @fg2;
+}
+
+/* ================================================== page containers (settings, editor, dialogs) */
+QListView#qvPageList {
+    background: transparent;
+    border: none;
+    border-right: 1px solid @line;
+    border-radius: 0;
+}
+QLabel#qvPageHeader {
+    font-family: "Archivo Expanded";
+    font-weight: 800;
+    font-size: 13.5pt;
+    color: @fg;
+    padding: 4px 0 8px 0;
+}
+
+/* about */
+AboutDialog QLabel#title {
+    font-family: "Archivo Expanded";
+    font-weight: 800;
+    font-size: 20pt;
+}
+
+/* ===================================================== instance editor, sheets */
+QLabel#qvEditorName {
+    font-family: "Archivo Expanded";
+    font-weight: 800;
+    font-size: 12pt;
+    color: @fg;
+}
+/* dialogs presented as in-window sheets sit on a raised surface */
+QDialog[qvSheet="true"] {
+    background: @surface;
+}

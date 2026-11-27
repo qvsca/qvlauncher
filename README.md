@@ -8,21 +8,63 @@
   <br />QVLauncher is <b>not</b> affiliated with or endorsed by the Prism Launcher, PolyMC or MultiMC projects.
 </p>
 
+<p align="center">
+  <img alt="QVLauncher home screen" src="docs/screenshots/home.png" width="820">
+</p>
+
+## Screens
+
+**Home** is the instance you are about to play: its newest screenshot fills the window as a blurred cover, with
+the name in poster type, a short description (the instance's notes, or what it is and how long you have played
+it), *Play* and *Configure*. The mod list, help and wiki sit along the bottom.
+
+**Library** holds every instance as a card: icon and name, version and loader tags, play time, and an arrow
+that opens it on Home. Double-click launches, right-click opens the full instance menu, groups and search work
+as before.
+
+<p align="center">
+  <img alt="Library" src="docs/screenshots/library.png" width="410">
+  <img alt="Profile" src="docs/screenshots/profile.png" width="410">
+</p>
+
+**Profile** shows the active account, switching between accounts, play statistics from all instances and the
+skin as other players see it. Without an account it becomes a sign-in screen for Microsoft accounts.
+
+**Configure** changes the things you touch most for one instance: memory, starting maximized, joining a server
+on launch and JVM arguments. Anything you change becomes an instance override; *All settings* opens the full
+instance editor.
+
+**Settings** is a single card: sections on the left, rows on the right with switches at the far edge and quiet
+input fields. Every option from Prism Launcher is still there.
+
+<p align="center">
+  <img alt="Settings" src="docs/screenshots/settings-minecraft.png" width="410">
+  <img alt="Configure" src="docs/screenshots/configure.png" width="410">
+</p>
+
 ## What is different from Prism Launcher
 
 Only the interface and branding. Accounts, instances, mod loaders, Java management, mods, resource and shader
-packs, worlds, screenshots, downloads, import/export and all settings are Prism Launcher's own code, unchanged.
+packs, worlds, screenshots, downloads, import/export and all settings are Prism Launcher's own code.
 
-- **Design system:** two built-in themes, *QVLauncher Dark* and *QVLauncher Light*
-  ([`QVTheme`](launcher/ui/themes/QVTheme.cpp) palette + the tokenized stylesheet
-  [`qvlauncher.qss`](launcher/resources/qvtheme/qvlauncher.qss)), with the monochrome *flat* icon set.
-  Every window and dialog uses them; the other themes are still selectable under Settings → Appearance.
-- **Library:** a slim navigation sidebar, a header with instance count, search (`Ctrl+F`) and *Add Instance*,
-  and instance cards showing name, Minecraft version, mod loader and running/crashed status.
-  Click selects, double-click launches, right-click opens the instance menu; the panel on the right holds the
-  selected instance's actions with *Launch* as the primary action.
-- **Branding:** name, icons, executable (`qvlauncher.exe`) and its metadata, installer, About screen.
-  Prism's community links, news feed and updater are disabled because they would point to Prism Launcher.
+- **Look:** a dark graphite design with white as the only accent, translucent "glass" surfaces and pill-shaped
+  actions. Type is Archivo, with *Archivo Expanded* for display type (bundled, SIL OFL); icons are an outline
+  set based on Lucide (ISC). It is implemented as the *QVLauncher Dark* / *Light* themes
+  ([`QVTheme`](launcher/ui/themes/QVTheme.cpp) and the tokenized
+  [`qvlauncher.qss`](launcher/resources/qvtheme/qvlauncher.qss)); other themes stay selectable.
+- **One window:** a slim rail (profile, home, library, settings, folders) and a top bar with the instance count,
+  launch progress and your account. Settings, the profile and the instance editor are pages in the window;
+  dialogs open as sheets over a blurred, dimmed window. Native file pickers and the Microsoft sign-in browser
+  step stay native.
+- **Window:** a custom title bar on a native Windows frame, so resizing, snapping, shadows and the minimize
+  animation stay native. Other platforms keep their own decorations.
+- **Launching:** the top bar shows the launch as it happens, with the launcher's own status messages and real
+  progress, then "running"; failures and confirmations appear as short toasts.
+- **Motion:** a short startup intro (Settings → General → "Play the startup animation"), smooth scrolling,
+  animated switches, page transitions and an optional ambient light (Settings → General → "Ambient background
+  animation"). Animations follow Windows' "Animation effects" setting.
+- **Removed:** the background cat, and Prism's community links, news feed and updater, because they would point
+  to Prism Launcher.
 
 ## Your Prism Launcher data
 
@@ -67,4 +109,3 @@ All launcher code is available under the GPL-3.0-only license ([LICENSE](LICENSE
 
 QVLauncher is built on the work of the [Prism Launcher](https://github.com/PrismLauncher/PrismLauncher),
 PolyMC and MultiMC contributors.
-
