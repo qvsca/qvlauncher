@@ -77,6 +77,7 @@ SectionEnd
 ]=])
 endif()
 
+string(REPLACE "\\n" ", " Launcher_Copyright_Line "${Launcher_Copyright}")  # version resources hold one line
 configure_file(win_install.nsi.in win_install.nsi @ONLY)
 
 if(SCDOC_FOUND)

@@ -67,3 +67,4 @@ flatbuild
 /dist/
 /graphify-out/
 /inspo*
+/release/

@@ -1,0 +1,14 @@
+<!DOCTYPE RCC>
+<RCC version="1.0">
+    <!-- the application's own type and logo -->
+    <qresource prefix="/qvsetup">
+        <file alias="logo.png">../program_info/org.qvlauncher.QVLauncher_256.png</file>
+        <file alias="Archivo-Regular.ttf">../launcher/resources/qvtheme/fonts/Archivo-Regular.ttf</file>
+        <file alias="Archivo-Medium.ttf">../launcher/resources/qvtheme/fonts/Archivo-Medium.ttf</file>
+        <file alias="Archivo-SemiBold.ttf">../launcher/resources/qvtheme/fonts/Archivo-SemiBold.ttf</file>
+        <file alias="Archivo-Bold.ttf">../launcher/resources/qvtheme/fonts/Archivo-Bold.ttf</file>
+        <file alias="ArchivoExpanded-Bold.ttf">../launcher/resources/qvtheme/fonts/ArchivoExpanded-Bold.ttf</file>
+        <file alias="ArchivoExpanded-ExtraBold.ttf">../launcher/resources/qvtheme/fonts/ArchivoExpanded-ExtraBold.ttf</file>
+        <file alias="JetBrainsMono-Regular.ttf">../launcher/resources/qvtheme/fonts/JetBrainsMono-Regular.ttf</file>
+    </qresource>
+</RCC>

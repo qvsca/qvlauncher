@@ -38,9 +38,28 @@ def render(size: int) -> Image.Image:
     return img.resize((size, size), Image.LANCZOS)
 
 
+
+def render_setup(size: int) -> Image.Image:
+    """The installer's icon: the logo with a light badge carrying a download arrow in its lower right corner."""
+    img = render(size)
+    s = 8 * size / 256
+    big = round(256 * s)
+    badge = Image.new("RGBA", (big, big), (0, 0, 0, 0))
+    d = ImageDraw.Draw(badge)
+    cx, cy, r = 210, 46, 34  # the empty top right corner: clear of the ring and the tail
+    d.ellipse([(cx - r - 8) * s, (cy - r - 8) * s, (cx + r + 8) * s, (cy + r + 8) * s], fill=BG)  # cut-out ring
+    d.ellipse([(cx - r) * s, (cy - r) * s, (cx + r) * s, (cy + r) * s], fill=FG)
+    w = round(9 * s)
+    d.line([(cx * s, (cy - 17) * s), (cx * s, (cy + 13) * s)], fill=BG, width=w)
+    d.line([((cx - 13) * s, (cy + 1) * s), (cx * s, (cy + 15) * s), ((cx + 13) * s, (cy + 1) * s)], fill=BG, width=w, joint="curve")
+    img.alpha_composite(badge.resize((size, size), Image.LANCZOS))
+    return img
+
+
 if __name__ == "__main__":
     (HERE / "org.qvlauncher.QVLauncher.svg").write_text(SVG, encoding="utf-8")
     render(256).save(HERE / "org.qvlauncher.QVLauncher_256.png")
     render(256).save(HERE / "qvlauncher.ico", sizes=[(n, n) for n in (16, 20, 24, 32, 40, 48, 64, 128, 256)])
     render(1024).save(HERE / "qvlauncher.icns")
+    render_setup(256).save(HERE / "qvsetup.ico", sizes=[(n, n) for n in (16, 20, 24, 32, 40, 48, 64, 128, 256)])
     print("logo written")
